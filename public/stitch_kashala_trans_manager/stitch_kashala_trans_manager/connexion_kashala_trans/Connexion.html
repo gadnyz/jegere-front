@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Connexion - KASHALA Trans</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-error": "#ffffff", "surface-container-highest": "#e1e2e4", "on-primary-container": "#747676", "on-primary-fixed": "#1a1c1c", "surface-tint": "#5d5f5f", "error-container": "#ffdad6", surface: "#f8f9fb", "on-primary": "#ffffff", "tertiary-container": "#ffffff", "on-secondary-fixed": "#191c1d", "on-primary-fixed-variant": "#454747", "surface-variant": "#e1e2e4", secondary: "#5c5f60", "on-tertiary-container": "#747676", "surface-container-lowest": "#ffffff", "on-secondary-container": "#626566", "surface-bright": "#f8f9fb", "primary-container": "#ffffff", "inverse-on-surface": "#f0f1f3", "on-secondary-fixed-variant": "#454748", background: "#f8f9fb", "surface-container-low": "#f3f4f6", "surface-dim": "#d9dadc", "primary-fixed": "#e2e2e2", "on-tertiary-fixed-variant": "#454747", error: "#ba1a1a", "tertiary-fixed": "#e2e2e2", "surface-container-high": "#e7e8ea", "surface-container": "#edeef0", "on-tertiary": "#ffffff", "tertiary-fixed-dim": "#c6c6c7", "secondary-fixed": "#e1e3e4", "on-secondary": "#ffffff", "on-error-container": "#93000a", "on-surface": "#191c1e", "inverse-primary": "#c6c6c7", primary: "#5d5f5f", outline: "#747878", "secondary-fixed-dim": "#c5c7c8", "on-tertiary-fixed": "#1a1c1c", "outline-variant": "#c4c7c8", "inverse-surface": "#2e3132", tertiary: "#5d5f5f", "secondary-container": "#e1e3e4", "primary-fixed-dim": "#c6c6c7", "on-surface-variant": "#444748", "on-background": "#191c1e"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {xs: "4px", xl: "32px", lg: "24px", gutter: "16px", sm: "8px", margin: "24px", md: "16px", base: "4px"}, fontFamily: {"body-md": ["Inter"], h1: ["Inter"], "label-caps": ["Inter"], "body-sm": ["Inter"], h2: ["Inter"], "status-badge": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], h1: ["24px", {lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "600"}], "label-caps": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600"}], "body-sm": ["13px", {lineHeight: "18px", fontWeight: "400"}], h2: ["18px", {lineHeight: "28px", fontWeight: "600"}], "status-badge": ["12px", {lineHeight: "12px", fontWeight: "500"}]}}}};</script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .login-card {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low min-h-screen flex items-center justify-center p-gutter">
+<!-- Auth Canvas -->
+<div class="w-full max-w-[400px] flex flex-col items-center">
+<!-- Brand Identity Container -->
+<div class="mb-xl text-center">
+<div class="flex items-center justify-center mb-sm">
+<span class="material-symbols-outlined text-primary text-[40px]" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+</div>
+<h1 class="font-h1 text-h1 text-on-surface tracking-tight uppercase">KASHALA Trans</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Portail de gestion logistique</p>
+</div>
+<!-- Central Login Card (Trello/Odoo Style) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-xl w-full login-card">
+<form action="#" class="space-y-lg" method="POST">
+<!-- Email Field -->
+<div class="space-y-xs">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="email">ADRESSE EMAIL</label>
+<div class="relative">
+<input class="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] transition-all placeholder:text-outline-variant" id="email" name="email" placeholder="nom@kashalatrans.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<label class="block font-label-caps text-label-caps text-on-surface-variant" for="password">MOT DE PASSE</label>
+</div>
+<div class="relative">
+<input class="w-full px-md py-sm bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md focus:outline-none focus:border-[#2563EB] focus:ring-1 focus:ring-[#2563EB] transition-all placeholder:text-outline-variant" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-[#2563EB] hover:bg-[#1d4ed8] text-white font-h2 text-body-md py-sm px-md rounded-lg shadow-sm transition-colors cursor-pointer flex justify-center items-center gap-sm" type="submit">
+                    Se connecter
+                </button>
+<!-- Secondary Actions -->
+<div class="pt-sm flex flex-col items-center gap-sm">
+<a class="font-body-sm text-body-sm text-[#2563EB] hover:underline transition-all" href="#">
+                        Mot de passe oublié ?
+                    </a>
+</div>
+</form>
+</div>
+<!-- Footer Visual Hint -->
+<div class="mt-xl flex flex-col items-center gap-md">
+<div class="grid grid-cols-2 gap-md opacity-20">
+<div class="w-32 h-20 bg-outline-variant rounded-lg border border-outline"></div>
+<div class="w-32 h-20 bg-outline-variant rounded-lg border border-outline"></div>
+</div>
+<p class="font-label-caps text-[10px] text-outline tracking-widest">SYSTEM V1.4.0 • SECURED ACCESS</p>
+</div>
+</div>
+<!-- Decorative Illustration (Tonal Layer) -->
+<div class="hidden lg:block fixed bottom-0 left-0 p-xl opacity-40">
+<div class="flex items-center gap-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span class="font-label-caps text-label-caps">Connexion sécurisée SSL</span>
+</div>
+</div>
+<!-- Background Context Image -->
+<div class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none overflow-hidden">
+<div class="absolute inset-0 bg-surface-container-low opacity-95"></div>
+<img alt="Logistics Background" class="w-full h-full object-cover grayscale blur-sm opacity-5" data-alt="A sophisticated wide shot of a modern logistics warehouse terminal at dawn. The scene is characterized by clean geometric lines of steel structures and rows of transport containers. Soft, diffused morning light filters through high windows, creating a professional and calm atmosphere dominated by cool grays and muted whites. The overall visual style is corporate and minimalist, reflecting the efficiency and organizational precision of a high-end transport company." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZYRUbJZnJAOgx1NHR-HAYQGAFJo_YF54kmkkMPK1Mcq_xoDjn2gm_RDn4GpIW1RA1g47Cqt9WBHiFi_2W02UL04lth_ebBwLMhmNugjB80lZyQSrSSni6mDHCsby0UpzfU58P2HymPqXp0HAgoC9AQe1jk2BbdyLClqxhaEmZ0vmyBtQy2V77lONUz8Kd2ZTHtp4Iv4EePeSxhICjY-dmtziZYz3CIMnBJVa9pSvXdvSryV8ADb0TiLLEHR_rZdyamjYNlOWihNrk"/>
+</div>
+</body></html>

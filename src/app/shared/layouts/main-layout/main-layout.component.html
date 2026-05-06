@@ -1,0 +1,27 @@
+<div class="min-h-screen bg-[#f3f4f6] text-slate-900">
+  @if (showChrome()) {
+    <app-topbar [items]="navigation" (menuToggle)="toggleSidebar()" />
+  }
+
+  @if (showChrome() && mobileSidebarOpen()) {
+    <div class="fixed inset-0 z-[60] bg-slate-950/30 backdrop-blur-sm lg:hidden" (click)="closeSidebar()">
+      <div class="h-full w-[280px]" (click)="$event.stopPropagation()">
+        <app-sidebar [items]="navigation" (itemSelected)="closeSidebar()" />
+      </div>
+    </div>
+  }
+
+  @if (showChrome()) {
+    <div class="mx-auto max-w-[1600px] px-4 pb-6 pt-16 sm:px-6 lg:px-8 lg:pt-20">
+      <main class="min-h-[calc(100vh-4rem)]">
+        <router-outlet />
+      </main>
+    </div>
+  } @else {
+    <div class="mx-auto max-w-[1600px] px-4 py-4 sm:px-6 lg:px-8">
+      <main>
+        <router-outlet />
+      </main>
+    </div>
+  }
+</div>

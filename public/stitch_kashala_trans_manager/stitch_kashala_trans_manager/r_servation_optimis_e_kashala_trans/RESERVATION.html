@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KASHALA Trans POS - Réservation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .seat-driver {
+            grid-column: 4;
+        }
+    </style>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"on-error": "#ffffff", "surface-container-highest": "#e1e2e4", "on-primary-container": "#747676", "on-primary-fixed": "#1a1c1c", "surface-tint": "#5d5f5f", "error-container": "#ffdad6", surface: "#f8f9fb", "on-primary": "#ffffff", "tertiary-container": "#ffffff", "on-secondary-fixed": "#191c1d", "on-primary-fixed-variant": "#454747", "surface-variant": "#e1e2e4", secondary: "#5c5f60", "on-tertiary-container": "#747676", "surface-container-lowest": "#ffffff", "on-secondary-container": "#626566", "surface-bright": "#f8f9fb", "primary-container": "#ffffff", "inverse-on-surface": "#f0f1f3", "on-secondary-fixed-variant": "#454748", background: "#f8f9fb", "surface-container-low": "#f3f4f6", "surface-dim": "#d9dadc", "primary-fixed": "#e2e2e2", "on-tertiary-fixed-variant": "#454747", error: "#ba1a1a", "tertiary-fixed": "#e2e2e2", "surface-container-high": "#e7e8ea", "surface-container": "#edeef0", "on-tertiary": "#ffffff", "tertiary-fixed-dim": "#c6c6c7", "secondary-fixed": "#e1e3e4", "on-secondary": "#ffffff", "on-error-container": "#93000a", "on-surface": "#191c1e", "inverse-primary": "#c6c6c7", primary: "#5d5f5f", outline: "#747878", "secondary-fixed-dim": "#c5c7c8", "on-tertiary-fixed": "#1a1c1c", "outline-variant": "#c4c7c8", "inverse-surface": "#2e3132", tertiary: "#5d5f5f", "secondary-container": "#e1e3e4", "primary-fixed-dim": "#c6c6c7", "on-surface-variant": "#444748", "on-background": "#191c1e"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {xs: "4px", xl: "32px", lg: "24px", gutter: "16px", sm: "8px", margin: "24px", md: "16px", base: "4px"}, fontFamily: {"body-md": ["Inter"], h1: ["Inter"], "label-caps": ["Inter"], "body-sm": ["Inter"], h2: ["Inter"], "status-badge": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Inter"]}, fontSize: {"body-md": ["14px", {lineHeight: "20px", fontWeight: "400"}], h1: ["24px", {lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "600"}], "label-caps": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600"}], "body-sm": ["13px", {lineHeight: "18px", fontWeight: "400"}], h2: ["18px", {lineHeight: "28px", fontWeight: "600"}], "status-badge": ["12px", {lineHeight: "12px", fontWeight: "500"}]}}}};</script>
+</head>
+<body class="bg-surface-container-low text-on-surface">
+<!-- TopAppBar Small -->
+<header class="fixed top-0 left-0 w-full h-[48px] z-50 flex items-center px-gutter justify-between bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary cursor-pointer">apps</span>
+<span class="font-h2 text-h2 font-bold text-on-surface dark:text-inverse-on-surface">KASHALA Trans</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center bg-surface-container-high px-sm py-xs rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant mr-xs">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48" placeholder="Rechercher..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high p-xs rounded transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high p-xs rounded transition-colors">settings</span>
+<div class="flex items-center gap-xs ml-md border-l border-outline-variant pl-md">
+<span class="text-body-sm font-medium">Admin</span>
+<img alt="Admin Avatar" class="w-8 h-8 rounded-full bg-surface-container-highest" data-alt="A professional headshot of a corporate logistics administrator in a clean-cut profile picture. The lighting is soft and professional, emphasizing a modern business atmosphere. The aesthetic is bright and minimal, fitting perfectly with a corporate software dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuG4mBBr7XLn9U5U9N0oQHHdL9Q28xY2FBVnoOlU0pozPEBi0TpjZMOUVpLU-dgeSwBLN22GUVLiAdNd6luhjMsILmGSLF5C8V-ImctVXDqgmhQDmGJBEM7aVhQvqqCyIf_SwumAirgLtxFHg3J8cHGQJ0cB89PTbX-hl5c20Eao3QGU_AM0KMFXN6jGWT_0USyX45729oH8hO-LNyyKIkhmU5tcw-Mu-wF8ah2zAUz66rq31-9aNP8mSItUG6r_gghPcSH_vjzMVA"/>
+</div>
+</div>
+</div>
+</header>
+<!-- TopAppBar Medium -->
+<nav class="fixed top-[48px] left-0 w-full h-[56px] z-40 flex items-center px-gutter justify-between bg-surface-container-low dark:bg-surface-dim border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary scale-95 duration-75">arrow_back</button>
+<h1 class="font-h2 text-h2 text-on-surface">Tableau de bord / Réservation Ticket</h1>
+</div>
+</nav>
+<!-- Navigation Drawer -->
+<!-- Main Content Canvas -->
+<main class="mt-[104px] p-gutter min-h-[calc(100vh-104px)]">
+<div class="grid grid-cols-12 gap-gutter h-full">
+<!-- Left Panel: Form selection -->
+<section class="col-span-12 xl:col-span-3 bg-surface border border-outline-variant rounded-xl shadow-sm p-lg overflow-y-auto">
+<h3 class="text-h2 font-h2 mb-lg border-b border-outline-variant pb-sm">Configuration Trajet</h3>
+<div class="space-y-lg">
+<div>
+<label class="block text-label-caps text-on-surface-variant mb-xs">TRAJET</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+<option>Lubumbashi -&gt; Mokambo</option>
+<option>Mokambo -&gt; Lubumbashi</option>
+</select>
+</div>
+<div>
+<label class="block text-label-caps text-on-surface-variant mb-xs">ARRÊT</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm text-body-md">
+<option>Kasumbalesa</option>
+<option>Mokambo Centre</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-sm">
+<div>
+<label class="block text-label-caps text-on-surface-variant mb-xs">DATE</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm text-body-md" type="date" value="2023-11-24"/>
+</div>
+<div>
+<label class="block text-label-caps text-on-surface-variant mb-xs">HEURE</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm text-body-md">
+<option value="08:30">08:30</option>
+<option value="10:00">10:00</option>
+<option value="14:00">14:00</option>
+<option value="16:00">16:00</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-label-caps text-on-surface-variant mb-xs">BUS DISPONIBLE</label>
+<div class="p-sm bg-secondary-container rounded-lg border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">directions_bus</span>
+<span class="font-bold text-body-md">Bus 1 - Volvo B11R</span>
+</div>
+<span class="text-status-badge bg-on-primary-container text-white px-xs py-[2px] rounded">17 PLACES</span>
+</div>
+</div>
+<div class="pt-lg border-t border-outline-variant">
+<h3 class="text-h2 font-h2 mb-md">Client</h3>
+<div class="space-y-md">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm text-body-md" placeholder="Nom complet du passager" type="text"/>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-sm text-body-md" placeholder="Téléphone (+243...)" type="tel"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Center Panel: Seat Selection Grid -->
+<section class="col-span-12 xl:col-span-6 bg-surface border border-outline-variant rounded-xl shadow-sm p-lg flex flex-col items-center">
+<div class="w-full flex justify-between items-center mb-xl">
+<h3 class="text-h2 font-h2">Plan des Sièges</h3>
+<div class="flex gap-md">
+<div class="flex items-center gap-xs">
+<div class="w-4 h-4 bg-white border border-outline-variant rounded-xs"></div>
+<span class="text-body-sm">Libre</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-4 h-4 bg-yellow-400 rounded-xs"></div>
+<span class="text-body-sm">Réservé</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-4 h-4 bg-green-500 rounded-xs"></div>
+<span class="text-body-sm">Vendu</span>
+</div>
+</div>
+</div>
+<!-- Bus Layout Representation -->
+<div class="relative bg-surface-container-high p-lg rounded-[40px] border-4 border-outline-variant max-w-sm w-full">
+<div class="seat-grid">
+<!-- Driver area -->
+<div class="seat-driver flex items-center justify-center p-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px]">steering_wheel_heat</span>
+</div>
+<!-- Row 1 -->
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">01</button>
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">02</button>
+<div class="w-full h-8"></div> <!-- Aisle -->
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">03</button>
+<!-- Row 2 -->
+<button class="bg-green-500 text-white p-md rounded-lg font-bold cursor-not-allowed">04</button>
+<button class="bg-green-500 text-white p-md rounded-lg font-bold cursor-not-allowed">05</button>
+<div class="w-full h-8"></div> <!-- Aisle -->
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">06</button>
+<!-- Row 3 -->
+<button class="bg-yellow-400 text-on-surface p-md rounded-lg font-bold cursor-not-allowed">07</button>
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">08</button>
+<div class="w-full h-8"></div> <!-- Aisle -->
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">09</button>
+<!-- Row 4 -->
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">10</button>
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">11</button>
+<div class="w-full h-8"></div> <!-- Aisle -->
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">12</button>
+<!-- Row 5 (Last row full) -->
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">13</button>
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">14</button>
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">15</button>
+<button class="bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">16</button>
+<!-- Back row center -->
+<div class="col-start-2 col-end-4">
+<button class="w-full bg-white border border-outline-variant p-md rounded-lg font-bold hover:bg-primary-fixed transition-colors">17</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Summary/Cart -->
+<section class="col-span-12 xl:col-span-3 flex flex-col gap-gutter">
+<!-- Summary Card -->
+<div class="bg-surface border border-outline-variant rounded-xl shadow-sm p-lg flex flex-col flex-grow">
+<h3 class="text-h2 font-h2 mb-lg border-b border-outline-variant pb-sm">Récapitulatif</h3>
+<div class="flex-grow space-y-md">
+<div class="flex justify-between items-center text-body-md">
+<span class="text-on-surface-variant">Siège sélectionné</span>
+<span class="font-bold">#08</span>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="text-on-surface-variant">Catégorie</span>
+<span class="font-bold">Lubumbashi &gt; Mokambo</span>
+</div>
+<div class="pt-lg border-t border-outline-variant">
+<label class="block text-label-caps text-on-surface-variant mb-sm">TARIF (FIXE)</label>
+<div class="flex justify-between items-center text-body-md p-sm bg-surface-container-low rounded-lg border border-outline-variant">
+<span class="text-on-surface-variant">Prix Standard</span>
+<span class="font-bold text-primary">40.000 FC</span>
+</div>
+</div>
+</div>
+<div class="mt-xl p-lg bg-surface-container-high rounded-xl">
+<div class="flex justify-between items-end">
+<span class="text-label-caps text-on-surface-variant">TOTAL À PAYER</span>
+<span class="text-h1 font-black text-primary">40.000 FC</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-1 gap-sm">
+<button class="w-full py-md bg-yellow-400 text-on-surface rounded-lg font-bold text-h2 hover:opacity-90 transition-opacity flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">bookmark</span>
+                        Réserver
+                    </button>
+<button class="w-full py-md bg-green-600 text-white rounded-lg font-bold text-h1 shadow-md hover:bg-green-700 transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined">point_of_sale</span>
+                        Vendre (Ticket)
+                    </button>
+</div>
+</section>
+</div>
+</main>
+<!-- Map context footer/background visual -->
+<div class="fixed bottom-gutter right-gutter w-64 h-40 rounded-xl overflow-hidden shadow-lg border-2 border-white z-0 opacity-20 pointer-events-none">
+<img alt="Map Location" class="w-full h-full object-cover" data-alt="A detailed aerial satellite map view of Lubumbashi and the surrounding routes towards Mokambo. The map shows clean digital lines, roads highlighted in professional blue and gray tones, with a minimalist aesthetic. The lighting is bright and clear, reflecting a high-quality logistics monitoring system interface." data-location="Lubumbashi" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7M4nieMLoF8tOg-js6R-EPG4BaspEE6uzeNXSTwVpJLFwZnAdaPFwfNw4j8OLLb9_DHAZFB0T42LKNTm7mq6lPPeAmJjsnfjnTC34pnrxaXKxL6mYEbzS-1eInNVFpu4S6Bu4fKY_gq2BDVIifHsvbo7EDU8t-jO0LLZmU9r3m9vLZNthzubIHUBSDUV3j3EwTsXYJHt4nWkW6cA9CdUfkJzKK2TGCycr3Rl4KZQ1-oJ3Oaghvkh3O8KBTkJM3stT73t5wIIETov0"/>
+</div>
+</body></html>

@@ -1,0 +1,12 @@
+<div class="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f3f4f6] px-4 py-8">
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.06),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(15,23,42,0.05),transparent_25%)]"></div>
+
+  <div class="relative z-10 w-full max-w-md">
+    <router-outlet />
+  </div>
+
+  <div class="pointer-events-none absolute bottom-6 left-6 hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 lg:flex">
+    <span class="material-symbols-outlined text-[18px]">verified_user</span>
+    <span>Connexion securisee SSL</span>
+  </div>
+</div>
