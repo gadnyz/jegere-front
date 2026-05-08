@@ -1,4 +1,4 @@
-export interface DashboardStats {
+export interface ReportSummaryStats {
   totalTrips: number;
   totalReservations: number;
   totalRevenue: number;

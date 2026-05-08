@@ -22,7 +22,7 @@ import { mockUsers, userRoleOptions } from '../../../../shared/theme/kashala-red
         icon="person_edit"
         eyebrow="Administration"
         [title]="isEditMode ? 'Edition utilisateur' : 'Nouvel utilisateur'"
-        [description]="isEditMode ? 'Mise a jour du profil et des droits.' : 'Creation d un compte operateur.'"
+        [description]="isEditMode ? 'Mise a jour du profil utilisateur.' : 'Creation d un compte operateur.'"
         [chips]="modeChips"
         [hasProjectedActions]="true"
       >
@@ -96,11 +96,11 @@ import { mockUsers, userRoleOptions } from '../../../../shared/theme/kashala-red
 
         <aside class="space-y-4">
           <section class="k-card p-4 sm:p-5">
-            <h2 class="text-lg font-semibold text-slate-950">Controle d'acces</h2>
+            <h2 class="text-lg font-semibold text-slate-950">Profils utilisateurs</h2>
             <div class="mt-4 space-y-3">
               <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Admin</p>
-                <p class="mt-2 text-sm text-slate-700">Acces complet sur les modules et les configurations critiques.</p>
+                <p class="mt-2 text-sm text-slate-700">Pilotage global de la plateforme, des parametres et du suivi agence.</p>
               </div>
               <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Manager</p>
@@ -108,7 +108,7 @@ import { mockUsers, userRoleOptions } from '../../../../shared/theme/kashala-red
               </div>
               <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
                 <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Agent / Driver</p>
-                <p class="mt-2 text-sm text-slate-700">Acces oriente execution avec droits limites au poste.</p>
+                <p class="mt-2 text-sm text-slate-700">Execution quotidienne, suivi des trajets et traitement des reservations.</p>
               </div>
             </div>
           </section>
@@ -132,11 +132,11 @@ export class UserFormPageComponent {
   readonly modeChips: SubtopbarChip[] = this.isEditMode
     ? [
         { icon: 'edit_square', label: 'Mode edition', tone: 'primary' },
-        { icon: 'shield_person', label: 'ACL active', tone: 'success' }
+        { icon: 'badge', label: 'Profil defini', tone: 'success' }
       ]
     : [
         { icon: 'person_add', label: 'Mode creation', tone: 'primary' },
-        { icon: 'shield_person', label: 'ACL active', tone: 'success' }
+        { icon: 'badge', label: 'Profil defini', tone: 'success' }
       ];
 
   readonly form = this.formBuilder.nonNullable.group({

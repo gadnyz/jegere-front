@@ -71,15 +71,14 @@ export interface ScheduleTicketGroup {
 }
 
 export const KASHALA_NAVIGATION: NavigationItem[] = [
-  { label: 'Dashboard', path: '/dashboard/admin', icon: 'dashboard' },
   { label: 'Reservation', path: '/reservations/new', icon: 'confirmation_number' },
   { label: 'Analyse', path: '/reservations/analysis', icon: 'analytics' },
   {
     label: 'Parametres',
     icon: 'settings',
     children: [
-      { label: 'Trajets', path: '/trips', icon: 'route' },
       { label: 'Bus', path: '/fleet/buses', icon: 'directions_bus' },
+      { label: 'Trajets', path: '/trips', icon: 'route' },
       { label: 'Utilisateurs', path: '/users', icon: 'group' }
     ]
   }

@@ -49,7 +49,6 @@ import { NavigationItem } from '../../theme/kashala-theme';
             <a
               [routerLink]="item.path || '/'"
               routerLinkActive="bg-blue-50 text-blue-700"
-              [routerLinkActiveOptions]="{ exact: item.path === '/dashboard/admin' }"
               (click)="itemSelected.emit()"
               class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-slate-900"
             >

@@ -30,7 +30,15 @@ module.exports = {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif']
+        sans: [
+          'CursorGothic',
+          'CursorGothic Fallback',
+          'system-ui',
+          'Helvetica Neue',
+          'Helvetica',
+          'Arial',
+          'sans-serif'
+        ]
       },
       boxShadow: {
         panel: '0 1px 3px rgba(0, 0, 0, 0.05)',

@@ -19,37 +19,17 @@ type GroupMode = 'bus' | 'destination' | 'day';
 @Component({
   selector: 'app-reservation-list-page',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, DataTableComponent, SubtopbarComponent],
+  imports: [CommonModule, DataTableComponent, SubtopbarComponent],
   template: `
     <section class="k-page-shell">
       <app-subtopbar
         icon="analytics"
-        eyebrow="Operations"
+        eyebrow=""
         title="Analyse"
         description="Analyse des reservations et transactions."
-        [chips]="summaryChips()"
         [hasProjectedTools]="true"
         [hasProjectedActions]="true"
       >
-        <div subtopbar-tools class="k-subtopbar-tabset">
-          <a routerLink="/reservations/new" routerLinkActive="is-active">
-            <span class="material-symbols-outlined text-[18px]">edit_note</span>
-            Reservation
-          </a>
-          <a routerLink="/reservations/analysis" routerLinkActive="is-active">
-            <span class="material-symbols-outlined text-[18px]">analytics</span>
-            Analyse
-          </a>
-        </div>
-
-        <div subtopbar-tools class="k-subtopbar-tabset">
-          @for (mode of datasetModes; track mode.key) {
-            <button type="button" [class.is-active]="datasetMode() === mode.key" (click)="datasetMode.set(mode.key)">
-              <span class="material-symbols-outlined text-[18px]">{{ mode.icon }}</span>
-              {{ mode.label }}
-            </button>
-          }
-        </div>
 
         <div subtopbar-tools class="k-subtopbar-tabset">
           @for (view of viewModes; track view.key) {
@@ -59,36 +39,6 @@ type GroupMode = 'bus' | 'destination' | 'day';
             </button>
           }
         </div>
-
-        <label subtopbar-tools class="k-subtopbar-field w-full sm:w-auto">
-          <span class="material-symbols-outlined">directions_bus</span>
-          <select [value]="busFilter()" (change)="setSignal(busFilter, $event)">
-            <option value="all">Tous les bus</option>
-            @for (option of busOptions(); track option) {
-              <option [value]="option">{{ option }}</option>
-            }
-          </select>
-        </label>
-
-        <label subtopbar-tools class="k-subtopbar-field w-full sm:w-auto">
-          <span class="material-symbols-outlined">place</span>
-          <select [value]="destinationFilter()" (change)="setSignal(destinationFilter, $event)">
-            <option value="all">Toutes les destinations</option>
-            @for (option of destinationOptions(); track option) {
-              <option [value]="option">{{ option }}</option>
-            }
-          </select>
-        </label>
-
-        <label subtopbar-tools class="k-subtopbar-field w-full sm:w-auto">
-          <span class="material-symbols-outlined">calendar_today</span>
-          <select [value]="dayFilter()" (change)="setSignal(dayFilter, $event)">
-            <option value="all">Tous les jours</option>
-            @for (option of dayOptions(); track option) {
-              <option [value]="option">{{ option }}</option>
-            }
-          </select>
-        </label>
 
         <label subtopbar-tools class="k-subtopbar-field w-full sm:w-auto">
           <span class="material-symbols-outlined">pivot_table_chart</span>
@@ -118,7 +68,6 @@ type GroupMode = 'bus' | 'destination' | 'day';
                 <h2 class="text-lg font-semibold text-slate-950">Recettes par {{ groupByLabel() }}</h2>
                 <p class="text-sm text-slate-500">Lecture graphique du resultat filtre.</p>
               </div>
-              <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-slate-700">{{ datasetLabel() }}</span>
             </div>
 
             <div class="flex h-72 items-end gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
@@ -168,7 +117,6 @@ type GroupMode = 'bus' | 'destination' | 'day';
       }
 
       @if (viewMode() === 'kpi') {
-        <div class="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
           <section class="k-card p-4 sm:p-5">
             <h2 class="text-lg font-semibold text-slate-950">KPI par {{ groupByLabel() }}</h2>
             <div class="mt-5 space-y-4">
@@ -177,7 +125,6 @@ type GroupMode = 'bus' | 'destination' | 'day';
                   <div class="flex items-center justify-between gap-3">
                     <div>
                       <p class="text-sm font-semibold text-slate-900">{{ group.key }}</p>
-                      <p class="mt-1 text-xs text-slate-500">{{ group.count }} ligne(s) • {{ datasetLabel() }}</p>
                     </div>
                     <span class="text-lg font-semibold text-slate-950">{{ group.total }}</span>
                   </div>
@@ -188,29 +135,6 @@ type GroupMode = 'bus' | 'destination' | 'day';
               }
             </div>
           </section>
-
-          <section class="k-card p-4 sm:p-5">
-            <h2 class="text-lg font-semibold text-slate-950">Lecture metier</h2>
-            <div class="mt-5 space-y-4">
-              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Jeu de donnees</p>
-                <p class="mt-2 text-base font-semibold text-slate-950">{{ datasetLabel() }}</p>
-              </div>
-              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Filtre bus</p>
-                <p class="mt-2 text-base font-semibold text-slate-950">{{ busFilter() === 'all' ? 'Tous les bus' : busFilter() }}</p>
-              </div>
-              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Filtre destination</p>
-                <p class="mt-2 text-base font-semibold text-slate-950">{{ destinationFilter() === 'all' ? 'Toutes les destinations' : destinationFilter() }}</p>
-              </div>
-              <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">Filtre jour</p>
-                <p class="mt-2 text-base font-semibold text-slate-950">{{ dayFilter() === 'all' ? 'Tous les jours' : dayFilter() }}</p>
-              </div>
-            </div>
-          </section>
-        </div>
       }
     </section>
   `
@@ -296,7 +220,6 @@ export class ReservationListPageComponent {
   readonly summaryChips = computed<SubtopbarChip[]>(() => {
     const rows = this.filteredRows();
     return [
-      { icon: 'dataset', label: this.datasetLabel(), tone: 'primary' },
       { icon: 'list_alt', label: `${rows.length} lignes`, tone: 'success' },
       { icon: 'payments', label: this.formatCurrency(this.totalAmount()), tone: 'warning' }
     ];
@@ -325,10 +248,6 @@ export class ReservationListPageComponent {
     link.download = `analyse-${this.datasetMode()}-${this.groupBy()}.csv`;
     link.click();
     URL.revokeObjectURL(url);
-  }
-
-  datasetLabel(): string {
-    return this.datasetMode() === 'reservations' ? 'Reservations' : 'Transactions';
   }
 
   groupByLabel(): string {

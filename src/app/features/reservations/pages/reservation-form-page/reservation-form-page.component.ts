@@ -16,37 +16,17 @@ import {
 @Component({
   selector: 'app-reservation-form-page',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, RouterLinkActive, AppButtonComponent, SubtopbarComponent],
+  imports: [CommonModule, ReactiveFormsModule, AppButtonComponent, SubtopbarComponent],
   template: `
     <section class="k-page-shell">
       <app-subtopbar
         icon="confirmation_number"
-        eyebrow="Operations"
+        eyebrow=""
         title="Reservation"
         description="Vente et reservation en guichet."
-        [chips]="summaryChips()"
-        [hasProjectedTools]="true"
-        [hasProjectedActions]="true"
+        [hasProjectedTools]="false"
+        [hasProjectedActions]="false"
       >
-        <div subtopbar-tools class="k-subtopbar-tabset">
-          <a routerLink="/reservations/new" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
-            <span class="material-symbols-outlined text-[18px]">edit_note</span>
-            Reservation
-          </a>
-          <a routerLink="/reservations/analysis" routerLinkActive="is-active">
-            <span class="material-symbols-outlined text-[18px]">analytics</span>
-            Analyse
-          </a>
-        </div>
-
-        <a
-          subtopbar-actions
-          routerLink="/dashboard/receptionist"
-          class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-        >
-          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
-          Retour dashboard
-        </a>
       </app-subtopbar>
 
       <div class="grid gap-4 xl:grid-cols-12">
@@ -86,34 +66,15 @@ import {
                 </select>
               </div>
             </div>
-
-            <div>
-              <label class="mb-2 block k-label">Bus disponible</label>
-              <div class="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                <div class="flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="material-symbols-outlined text-blue-600">directions_bus</span>
-                    <div>
-                      <p class="text-sm font-semibold text-slate-900">{{ selectedTrip().busLabel }}</p>
-                      <p class="text-xs text-slate-500">{{ selectedTrip().route }}</p>
-                    </div>
-                  </div>
-                  <span class="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-700">
-                    {{ selectedTrip().remainingSeats }} places
-                  </span>
-                </div>
-              </div>
-            </div>
-
             <div class="border-t border-slate-200 pt-5">
               <h3 class="text-lg font-semibold text-slate-950">Client</h3>
               <div class="mt-4 space-y-4">
                 <div>
                   <label class="mb-2 block k-label">Nom complet</label>
-                  <input class="k-input" formControlName="passenger" placeholder="Nom complet du passager" />
+                  <input class="k-input" formControlName="passenger" placeholder="Nom du passager" />
                 </div>
                 <div>
-                  <label class="mb-2 block k-label">Telephone</label>
+                  <label class="mb-2 block k-label">Téléphone</label>
                   <input class="k-input" formControlName="phone" placeholder="+243..." />
                 </div>
               </div>
@@ -125,11 +86,9 @@ import {
           <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-lg font-semibold text-slate-950">Plan des sieges</h2>
-              <p class="text-sm text-slate-500">Selectionnez un siege libre pour finaliser la reservation.</p>
             </div>
             <div class="flex flex-wrap gap-4 text-sm text-slate-500">
               <span class="inline-flex items-center gap-2"><span class="h-4 w-4 rounded border border-slate-300 bg-white"></span> Libre</span>
-              <span class="inline-flex items-center gap-2"><span class="h-4 w-4 rounded bg-amber-400"></span> Reserve</span>
               <span class="inline-flex items-center gap-2"><span class="h-4 w-4 rounded bg-emerald-500"></span> Vendu</span>
             </div>
           </div>
@@ -183,7 +142,7 @@ import {
                 <span class="font-semibold text-slate-900">#{{ selectedSeat() }}</span>
               </div>
               <div class="flex items-center justify-between text-sm">
-                <span class="text-slate-500">Categorie</span>
+                <span class="text-slate-500">Trajet</span>
                 <span class="font-semibold text-slate-900">{{ selectedTrip().route }}</span>
               </div>
               <div class="flex items-center justify-between text-sm">
@@ -212,32 +171,7 @@ import {
             </div>
 
             <div class="mt-5 grid gap-2">
-              <app-button variant="secondary" icon="bookmark" [fullWidth]="true" [disabled]="form.invalid">Reserver</app-button>
-              <app-button icon="point_of_sale" [fullWidth]="true" [disabled]="form.invalid">Vendre (Ticket)</app-button>
-            </div>
-          </section>
-
-          <section class="k-card p-4 sm:p-5">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <h2 class="text-lg font-semibold text-slate-950">Dernieres reservations</h2>
-                <p class="text-sm text-slate-500">Flux immediat sur le trajet du jour.</p>
-              </div>
-              <a routerLink="/reservations/analysis" class="text-sm font-semibold text-blue-600 hover:underline">Analyse</a>
-            </div>
-
-            <div class="mt-4 space-y-3">
-              @for (item of recentActivity; track item.passenger + item.time) {
-                <article class="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                  <div class="flex items-start justify-between gap-3">
-                    <div>
-                      <p class="text-sm font-semibold text-slate-900">{{ item.passenger }}</p>
-                      <p class="mt-1 text-xs text-slate-500">{{ item.route }} • {{ item.time }}</p>
-                    </div>
-                    <span class="text-sm font-semibold text-slate-900">{{ item.amount }}</span>
-                  </div>
-                </article>
-              }
+              <app-button icon="point_of_sale" [fullWidth]="true" [disabled]="form.invalid">Valider (Ticket)</app-button>
             </div>
           </section>
         </aside>
@@ -297,7 +231,7 @@ export class ReservationFormPageComponent {
     { icon: 'sell', label: this.priceLabel(), tone: 'warning' }
   ]);
 
-  seatStatus(seatNumber: string): 'free' | 'reserved' | 'paid' {
+  seatStatus(seatNumber: string): 'free' | 'reserved' |  'paid' {
     return this.seats.find((seat) => seat.number === seatNumber)?.status ?? 'free';
   }
 
@@ -308,11 +242,6 @@ export class ReservationFormPageComponent {
     if (status === 'paid') {
       return 'cursor-not-allowed border-emerald-500 bg-emerald-500 text-white';
     }
-
-    if (status === 'reserved') {
-      return 'cursor-not-allowed border-amber-400 bg-amber-400 text-slate-900';
-    }
-
     if (isSelected) {
       return 'border-blue-600 bg-blue-600 text-white';
     }

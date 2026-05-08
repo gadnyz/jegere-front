@@ -28,26 +28,12 @@ import { mockBuses } from '../../../../shared/theme/kashala-redesign-data';
     <section class="k-page-shell">
       <app-subtopbar
         icon="directions_bus"
-        eyebrow="Parametres"
+        eyebrow=""
         title="Bus"
         description="Inventaire roulant, capacite commerciale et disponibilite de la flotte."
-        [chips]="summaryChips()"
         [hasProjectedTools]="true"
         [hasProjectedActions]="true"
       >
-        <div subtopbar-tools class="k-subtopbar-field w-full sm:w-auto lg:min-w-[220px]">
-          <span class="material-symbols-outlined">search</span>
-          <input [value]="search()" (input)="search.set(getInputValue($event))" placeholder="Immatriculation ou modele" />
-        </div>
-
-        <label subtopbar-tools class="k-subtopbar-field w-full sm:w-auto">
-          <span class="material-symbols-outlined">toggle_on</span>
-          <select [value]="statusFilter()" (change)="statusFilter.set(getSelectValue($event))">
-            <option value="all">Tous</option>
-            <option value="active">Actifs</option>
-            <option value="inactive">Inactifs</option>
-          </select>
-        </label>
 
         <a
           subtopbar-actions
@@ -100,7 +86,6 @@ export class BusListPageComponent {
     { key: 'plateNumber', label: 'Immatriculation', type: 'code' },
     { key: 'model', label: 'Modele' },
     { key: 'capacity', label: 'Capacite', type: 'code', align: 'right' },
-    { key: 'status', label: 'Statut', type: 'badge' }
   ];
   readonly actions: DataTableAction[] = [
     { key: 'edit', label: 'Modifier', icon: 'edit' },

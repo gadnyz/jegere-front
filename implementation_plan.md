@@ -11,7 +11,6 @@ graph TD
     App --> Features[Features Directory]
     
     Features --> Auth[Auth Feature]
-    Features --> Dashboard[Dashboard Feature]
     Features --> Users[Users Feature]
     Features --> Sites[Sites Feature]
     Features --> Fleet[Fleet Feature]
@@ -45,7 +44,7 @@ Création des fondations de l'application (Singleton, Intercepteurs, Guards, Mod
 - [NEW] `reservation.model.ts` : `Reservation`
 - [NEW] `ticket.model.ts` : `Ticket`
 - [NEW] `payment.model.ts` : `Payment`
-- [NEW] `dashboard.model.ts` : `DashboardStats`
+- [NEW] `report-summary.model.ts` : `ReportSummaryStats`
 
 **Services (src/app/core/services/)**
 - [NEW] `storage.service.ts` : Gestion du localStorage (token, utilisateur, rôle).
@@ -82,7 +81,6 @@ Création des modules fonctionnels avec leurs pages et routes en Lazy Loading.
 Pour chaque feature : `pages/`, `components/`, `services/`, `models/`, `[feature].routes.ts`.
 
 - **Auth** : `/login` -> `login-page.component.ts`
-- **Dashboard** : `/dashboard` -> `dashboard-page.component.ts`
 - **Users** : `/users` -> `user-list-page.component.ts`, `user-form-page.component.ts`
 - **Sites** : `/sites` -> `site-list-page.component.ts`
 - **Fleet** : `/fleet/buses` -> `bus-list-page.component.ts`, `/fleet/drivers` -> `driver-list-page.component.ts`

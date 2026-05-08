@@ -16,8 +16,7 @@ import { AppButtonComponent } from '../../../../shared/components/app-button/app
         <div class="mb-3 flex items-center justify-center">
           <span class="material-symbols-outlined text-[40px] text-blue-600" style="font-variation-settings: 'FILL' 1">local_shipping</span>
         </div>
-        <h1 class="text-3xl font-semibold tracking-tight text-slate-950">KASHALA Trans</h1>
-        <p class="mt-2 text-sm text-slate-500">Portail de gestion logistique</p>
+        <h1 class="text-3xl font-semibold tracking-tight text-slate-950">Agence KASHALA Trans</h1>
       </div>
 
       <div class="w-full rounded-xl border border-slate-200 bg-white p-6 shadow-panel sm:p-8">
@@ -46,7 +45,6 @@ import { AppButtonComponent } from '../../../../shared/components/app-button/app
           <div class="h-20 w-32 rounded-lg border border-slate-300 bg-slate-200"></div>
           <div class="h-20 w-32 rounded-lg border border-slate-300 bg-slate-200"></div>
         </div>
-        <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">System v1.4.0 • secured access</p>
       </div>
     </div>
   `
@@ -71,6 +69,6 @@ export class LoginPageComponent {
       active: true
     });
 
-    void this.router.navigate(['/dashboard/admin']);
+    void this.router.navigate(['/reservations/new']);
   }
 }

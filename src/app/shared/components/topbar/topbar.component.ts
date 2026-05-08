@@ -51,7 +51,6 @@ import { NavigationItem } from '../../theme/kashala-theme';
                 <a
                   [routerLink]="item.path || '/'"
                   routerLinkActive="border-blue-600 text-blue-600"
-                  [routerLinkActiveOptions]="{ exact: item.path === '/dashboard/admin' }"
                   class="flex h-12 items-center border-b-2 border-transparent px-3 text-sm font-medium text-slate-500 transition hover:text-slate-900"
                 >
                   {{ item.label }}
@@ -62,24 +61,10 @@ import { NavigationItem } from '../../theme/kashala-theme';
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
-          <div class="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600 md:flex">
-            <span class="material-symbols-outlined text-[16px]">location_on</span>
-            <span>{{ siteLabel }}</span>
-          </div>
-          <div class="hidden min-w-[240px] max-w-sm items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 xl:flex">
-            <span class="material-symbols-outlined text-[18px] text-slate-400">search</span>
-            <input class="w-full border-none bg-transparent text-sm text-slate-700 outline-none" [placeholder]="searchPlaceholder" />
-          </div>
-          <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100">
-            <span class="material-symbols-outlined">notifications</span>
-          </button>
-          <button type="button" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100">
-            <span class="material-symbols-outlined">settings</span>
-          </button>
           <div class="hidden h-6 w-px bg-slate-200 sm:block"></div>
           <div class="hidden items-center gap-2 sm:flex">
-            <div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 font-semibold text-slate-700">KT</div>
-            <span class="text-sm font-medium text-slate-700">Admin</span>
+            <div class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 font-semibold text-slate-700">J</div>
+            <span class="text-sm font-medium text-slate-700">Joel</span>
           </div>
         </div>
       </div>

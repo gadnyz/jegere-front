@@ -28,39 +28,12 @@ import { mockBuses, mockDrivers, mockTrips, siteOptions } from '../../../../shar
     <section class="k-page-shell">
       <app-subtopbar
         icon="route"
-        eyebrow="Parametres"
+        eyebrow=""
         title="Trajets"
         description="Planification, affectation flotte et suivi du remplissage."
-        [chips]="summaryChips()"
         [hasProjectedTools]="true"
         [hasProjectedActions]="true"
       >
-        <div subtopbar-tools class="k-subtopbar-field w-full sm:w-auto lg:min-w-[240px]">
-          <span class="material-symbols-outlined">search</span>
-          <input [value]="search()" (input)="search.set(getInputValue($event))" placeholder="Route, bus ou chauffeur" />
-        </div>
-
-        <label subtopbar-tools class="k-subtopbar-field w-full sm:w-auto">
-          <span class="material-symbols-outlined">schedule</span>
-          <select [value]="statusFilter()" (change)="statusFilter.set(getStatusValue($event))">
-            <option value="all">Tous les statuts</option>
-            <option value="SCHEDULED">Planifies</option>
-            <option value="IN_PROGRESS">En cours</option>
-            <option value="COMPLETED">Termines</option>
-            <option value="CANCELLED">Annules</option>
-          </select>
-        </label>
-
-        <label subtopbar-tools class="k-subtopbar-field w-full sm:w-auto">
-          <span class="material-symbols-outlined">directions_bus</span>
-          <select [value]="busFilter()" (change)="busFilter.set(getBusValue($event))">
-            <option value="all">Tous les bus</option>
-            @for (bus of busOptions; track bus.id) {
-              <option [value]="bus.id">{{ bus.plateNumber }}</option>
-            }
-          </select>
-        </label>
-
         <a
           subtopbar-actions
           routerLink="/trips/new"
@@ -116,8 +89,7 @@ export class TripListPageComponent {
     { key: 'arrival', label: 'Arrivee' },
     { key: 'bus', label: 'Bus', type: 'code' },
     { key: 'driver', label: 'Chauffeur' },
-    { key: 'availableSeats', label: 'Places', type: 'code', align: 'right' },
-    { key: 'status', label: 'Statut', type: 'badge' }
+    { key: 'availableSeats', label: 'Places', type: 'code', align: 'right' }
   ];
   readonly actions: DataTableAction[] = [
     { key: 'edit', label: 'Modifier', icon: 'edit' },

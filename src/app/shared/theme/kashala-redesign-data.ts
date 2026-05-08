@@ -3,23 +3,6 @@ import { Trip } from '../../core/models/trip.model';
 import { Role, User } from '../../core/models/user.model';
 import { DataTableColumn } from './kashala-theme';
 
-export interface DashboardKpi {
-  label: string;
-  value: string;
-  icon: string;
-}
-
-export interface DashboardSiteCard {
-  site: string;
-  items: Array<{
-    title: string;
-    departure: string;
-    occupancy: number;
-    summary: string;
-    tone: 'success' | 'pending';
-  }>;
-}
-
 export interface ReservationTripOption {
   id: number;
   route: string;
@@ -58,107 +41,6 @@ export const siteOptions = [
   { id: 2, label: 'Mokambo - Gare' },
   { id: 3, label: 'Kolwezi - Agence' },
   { id: 4, label: 'Likasi - Terminal' }
-];
-
-export const dashboardKpis: DashboardKpi[] = [
-  { label: 'Reservations du jour', value: '12', icon: 'event_note' },
-  { label: 'Tickets vendus', value: '45', icon: 'confirmation_number' },
-  { label: 'Recettes cash', value: '1.8M FC', icon: 'payments' },
-  { label: 'Places disponibles', value: '8', icon: 'event_seat' },
-  { label: "Taux d'occupation", value: '85%', icon: 'analytics' },
-  { label: 'Departs du jour', value: '4', icon: 'departure_board' }
-];
-
-export const dashboardReservationColumns: DataTableColumn[] = [
-  { key: 'passenger', label: 'Passager', type: 'avatar' },
-  { key: 'destination', label: 'Destination' },
-  { key: 'time', label: 'Heure' },
-  { key: 'status', label: 'Statut', type: 'badge' },
-  { key: 'amount', label: 'Montant', type: 'currency', align: 'right' }
-];
-
-export const dashboardReservationRows = [
-  {
-    passenger: 'Jean-Marc Kalala',
-    passengerInitials: 'JK',
-    destination: 'Lubumbashi -> Mokambo',
-    time: '08:30',
-    status: 'paid',
-    amount: '45,000 FC'
-  },
-  {
-    passenger: 'Sarah Mutombo',
-    passengerInitials: 'SM',
-    destination: 'Lubumbashi -> Mokambo',
-    time: '08:30',
-    status: 'reserved',
-    amount: '45,000 FC'
-  },
-  {
-    passenger: 'Patient Ilunga',
-    passengerInitials: 'PI',
-    destination: 'Mokambo -> Lubumbashi',
-    time: '10:00',
-    status: 'paid',
-    amount: '45,000 FC'
-  },
-  {
-    passenger: 'Marie Chantal',
-    passengerInitials: 'MC',
-    destination: 'Lubumbashi -> Mokambo',
-    time: '14:00',
-    status: 'cancelled',
-    amount: '0 FC'
-  },
-  {
-    passenger: 'Blaise Kabulo',
-    passengerInitials: 'BK',
-    destination: 'Mokambo -> Lubumbashi',
-    time: '16:00',
-    status: 'reserved',
-    amount: '45,000 FC'
-  }
-];
-
-export const dashboardSiteBoards: DashboardSiteCard[] = [
-  {
-    site: 'Lubumbashi',
-    items: [
-      {
-        title: 'Bus K-202 (Mokambo)',
-        departure: 'Depart: 08:30',
-        occupancy: 90,
-        summary: '90% (27/30)',
-        tone: 'success'
-      },
-      {
-        title: 'Bus K-205 (Mokambo)',
-        departure: 'Depart: 14:00',
-        occupancy: 52,
-        summary: 'En attente',
-        tone: 'pending'
-      }
-    ]
-  },
-  {
-    site: 'Mokambo',
-    items: [
-      {
-        title: 'Bus K-108 (Lubumbashi)',
-        departure: 'Depart: 10:00',
-        occupancy: 60,
-        summary: '60% (18/30)',
-        tone: 'pending'
-      },
-      {
-        title: 'Bus K-112 (Lubumbashi)',
-        departure: 'Depart: 16:00',
-        occupancy: 35,
-        summary: 'Pre-enregistrement',
-        tone: 'pending'
-      }
-    ]
-  }
 ];
 
 export const reservationTripOptions: ReservationTripOption[] = [

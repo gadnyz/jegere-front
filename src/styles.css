@@ -1,8 +1,54 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'CursorGothic';
+  src: url('https://cursor.com/marketing-static/_next/static/media/CursorGothic_Regular-s.p.05-84umc_47y9.woff2?dpl=dpl_HSURNf9H7BVQXPGcDvSb7RjxdGCx')
+    format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'CursorGothic';
+  src: url('https://cursor.com/marketing-static/_next/static/media/CursorGothic_Italic-s.p.0klm.ze1la4ej.woff2?dpl=dpl_HSURNf9H7BVQXPGcDvSb7RjxdGCx')
+    format('woff2');
+  font-display: swap;
+  font-style: italic;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'CursorGothic';
+  src: url('https://cursor.com/marketing-static/_next/static/media/CursorGothic_Bold-s.p.15hkw~ebmtjvr.woff2?dpl=dpl_HSURNf9H7BVQXPGcDvSb7RjxdGCx')
+    format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'CursorGothic';
+  src: url('https://cursor.com/marketing-static/_next/static/media/CursorGothic_BoldItalic-s.p.0cqzqaem~_s9y.woff2?dpl=dpl_HSURNf9H7BVQXPGcDvSb7RjxdGCx')
+    format('woff2');
+  font-display: swap;
+  font-style: italic;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'CursorGothic Fallback';
+  src: local('Arial');
+  ascent-override: 92.76%;
+  descent-override: 23.7%;
+  line-gap-override: 9.67%;
+  size-adjust: 103.38%;
+}
+
 :root {
+  --kashala-font-sans: 'CursorGothic', 'CursorGothic Fallback', system-ui,
+    'Helvetica Neue', Helvetica, Arial, sans-serif;
   --kashala-canvas: #f3f4f6;
   --kashala-surface: #f8f9fb;
   --kashala-surface-lowest: #ffffff;
@@ -30,7 +76,7 @@ body {
 
 body {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--kashala-font-sans);
   background: var(--kashala-canvas);
   color: var(--kashala-text);
 }

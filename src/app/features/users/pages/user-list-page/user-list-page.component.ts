@@ -28,36 +28,12 @@ import { mockUsers, userRoleOptions } from '../../../../shared/theme/kashala-red
     <section class="k-page-shell">
       <app-subtopbar
         icon="group"
-        eyebrow="Administration"
+        eyebrow=""
         title="Utilisateurs"
         description="CRUD des comptes operateurs, managers, chauffeurs et administrateurs."
-        [chips]="summaryChips()"
         [hasProjectedTools]="true"
         [hasProjectedActions]="true"
       >
-        <div subtopbar-tools class="k-subtopbar-field w-full sm:w-auto lg:min-w-[240px]">
-          <span class="material-symbols-outlined">search</span>
-          <input [value]="search()" (input)="search.set(getInputValue($event))" placeholder="Nom, email ou telephone" />
-        </div>
-
-        <label subtopbar-tools class="k-subtopbar-field w-full sm:w-auto">
-          <span class="material-symbols-outlined">badge</span>
-          <select [value]="roleFilter()" (change)="roleFilter.set(getRoleValue($event))">
-            <option value="all">Tous les roles</option>
-            @for (role of roles; track role) {
-              <option [value]="role">{{ role }}</option>
-            }
-          </select>
-        </label>
-
-        <label subtopbar-tools class="k-subtopbar-field w-full sm:w-auto">
-          <span class="material-symbols-outlined">toggle_on</span>
-          <select [value]="statusFilter()" (change)="statusFilter.set(getStatusValue($event))">
-            <option value="all">Tous</option>
-            <option value="active">Actifs</option>
-            <option value="inactive">Inactifs</option>
-          </select>
-        </label>
 
         <a
           subtopbar-actions
@@ -112,8 +88,7 @@ export class UserListPageComponent {
     { key: 'name', label: 'Utilisateur', type: 'avatar' },
     { key: 'email', label: 'Email' },
     { key: 'phone', label: 'Telephone' },
-    { key: 'role', label: 'Role', type: 'code' },
-    { key: 'status', label: 'Statut', type: 'badge' }
+    { key: 'role', label: 'Role', type: 'code' }
   ];
   readonly actions: DataTableAction[] = [
     { key: 'edit', label: 'Modifier', icon: 'edit' },

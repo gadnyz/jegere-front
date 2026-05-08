@@ -3,11 +3,11 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ApiResponse } from '../models/api-response.model';
-import { DashboardStats } from '../models/dashboard.model';
+import { ReportSummaryStats } from '../models/report-summary.model';
 import { ApiResourceService } from './api-resource.service';
 
 @Injectable({ providedIn: 'root' })
-export class ReportApiService extends ApiResourceService<DashboardStats> {
+export class ReportApiService extends ApiResourceService<ReportSummaryStats> {
   constructor(http: HttpClient) {
     super(http, 'reports');
   }

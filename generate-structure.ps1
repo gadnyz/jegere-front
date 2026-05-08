@@ -35,7 +35,7 @@ ng generate guard core/guards/role --implements CanActivate --skip-tests
 ng generate interceptor core/interceptors/jwt --skip-tests
 
 # Features structure
-$features = @("auth", "dashboard", "users", "sites", "fleet", "trips", "customers", "reservations", "tickets", "payments", "reports")
+$features = @("auth", "users", "sites", "fleet", "trips", "customers", "reservations", "tickets", "payments", "reports")
 Write-Host "Creating features directories..."
 foreach ($feature in $features) {
     New-Item -ItemType Directory -Force -Path "src/app/features/$feature"
@@ -49,8 +49,6 @@ foreach ($feature in $features) {
 Write-Host "Generating feature pages..."
 # Auth
 ng generate component features/auth/pages/login-page --skip-tests
-# Dashboard
-ng generate component features/dashboard/pages/dashboard-page --skip-tests
 # Users
 ng generate component features/users/pages/user-list-page --skip-tests
 ng generate component features/users/pages/user-form-page --skip-tests
